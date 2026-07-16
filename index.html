@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Configuração · Totem de Pagamento</title>
+<style>
+  :root {
+    --ground: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f8;
+    --ink: #0e1630;
+    --ink-soft: #55608a;
+    --ink-faint: #8a93b4;
+    --primary: #12277d;
+    --secondary: #2b52c4;
+    --accent: #f0a23a;
+    --border: #e2e7f2;
+    --border-strong: #cdd5e8;
+    --ok: #12a866;
+    --danger: #d63b4a;
+    --shadow: 0 1px 2px rgba(14,22,48,.04), 0 12px 30px rgba(14,22,48,.07);
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #090d1a;
+      --surface: #121a30;
+      --surface-2: #182240;
+      --ink: #eef1f8;
+      --ink-soft: #a3adcf;
+      --ink-faint: #6a76a0;
+      --primary: #6f8bec;
+      --secondary: #8aa4f2;
+      --accent: #f7b45a;
+      --border: #26304f;
+      --border-strong: #35406a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #f4f6fb; --surface: #ffffff; --surface-2: #eef1f8;
+    --ink: #0e1630; --ink-soft: #55608a; --ink-faint: #8a93b4;
+    --primary: #12277d; --secondary: #2b52c4; --accent: #f0a23a;
+    --border: #e2e7f2; --border-strong: #cdd5e8;
+    --shadow: 0 1px 2px rgba(14,22,48,.04), 0 12px 30px rgba(14,22,48,.07);
+  }
+  :root[data-theme="dark"] {
+    --ground: #090d1a; --surface: #121a30; --surface-2: #182240;
+    --ink: #eef1f8; --ink-soft: #a3adcf; --ink-faint: #6a76a0;
+    --primary: #6f8bec; --secondary: #8aa4f2; --accent: #f7b45a;
+    --border: #26304f; --border-strong: #35406a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- top bar ---- */
+  header.bar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--ground) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar-inner { display: flex; align-items: center; gap: 12px; padding: 14px 24px; max-width: 940px; margin: 0 auto; }
+  .glyph {
+    width: 30px; height: 30px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+  }
+  .bar-title { font-weight: 700; font-size: 14px; letter-spacing: .2px; }
+  .bar-sub { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); letter-spacing: .5px; text-transform: uppercase; }
+  .theme-btn {
+    margin-left: auto; font: inherit; font-size: 12px; color: var(--ink-soft);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+  }
+  .theme-btn:hover { border-color: var(--border-strong); }
+
+  /* ---- hero ---- */
+  .hero { padding: 68px 0 44px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--secondary); font-weight: 600; margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(32px, 5.5vw, 52px); line-height: 1.04; margin: 0 0 20px;
+    letter-spacing: -1.2px; font-weight: 800; text-wrap: balance;
+  }
+  .lead { font-size: clamp(16px, 2.2vw, 19px); color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+  /* ---- sections ---- */
+  section { padding: 40px 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 24px; }
+  .sec-no { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); font-weight: 600; padding-top: 6px; }
+  h2 { font-size: clamp(22px, 3.4vw, 30px); margin: 0; letter-spacing: -.5px; font-weight: 750; text-wrap: balance; }
+  h2 + .sec-note { color: var(--ink-soft); margin: 8px 0 0; max-width: 64ch; }
+  h3 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+
+  /* ---- checklist ---- */
+  ul.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.check li { display: flex; gap: 12px; align-items: flex-start; }
+  ul.check .tick {
+    flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 2px;
+    background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok);
+    display: grid; place-items: center; font-size: 13px; font-weight: 800;
+  }
+  ul.check b { font-weight: 650; }
+  ul.check span.muted { color: var(--ink-soft); }
+
+  /* ---- swatches ---- */
+  .swatches { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .swatch { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .swatch .chip { height: 78px; }
+  .swatch .meta { padding: 12px 14px; }
+  .swatch .role { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+  .swatch .hex { font-family: var(--mono); font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .swatch .key { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+
+  /* ---- spec table ---- */
+  .spec { display: grid; gap: 0; }
+  .spec .row { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .spec .row:first-child { border-top: 0; }
+  .spec .k { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .4px; padding-top: 1px; }
+  .spec .v { font-size: 14.5px; }
+  .spec .v b { font-weight: 700; }
+  @media (max-width: 560px) { .spec .row { grid-template-columns: 1fr; gap: 3px; } }
+
+  /* ---- safe-zone demo ---- */
+  .demo { display: grid; gap: 20px; align-items: start; }
+  @media (min-width: 720px) { .demo { grid-template-columns: 300px 1fr; } }
+  .toggle { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 3px; margin-bottom: 16px; }
+  .toggle button {
+    font: inherit; font-size: 12.5px; font-weight: 600; border: 0; background: transparent;
+    color: var(--ink-soft); padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  .stage { display: grid; place-items: center; padding: 18px; background: var(--surface-2); border-radius: 16px; border: 1px solid var(--border); }
+  .frame {
+    position: relative; overflow: hidden; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(14,22,48,.18);
+    transition: width .45s cubic-bezier(.4,0,.2,1), height .45s cubic-bezier(.4,0,.2,1);
+    background: #0e1630;
+  }
+  /* the "image" is a fixed-size scene; the frame crops it. Never rotates. */
+  .scene {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 340px; height: 340px;
+    background:
+      radial-gradient(circle at 72% 26%, rgba(255,209,102,.9), rgba(255,209,102,0) 26%),
+      linear-gradient(160deg, #23409a 0%, #12277d 62%, #0c1c63 100%);
+  }
+  .scene .subject {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-46%);
+    width: 84px; height: 84px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #e07b1a);
+    box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 14px 30px rgba(0,0,0,.35);
+  }
+  .scene .safe {
+    position: absolute; left: 17%; top: 17%; right: 17%; bottom: 17%;
+    border: 2px dashed rgba(255,255,255,.55); border-radius: 8px;
+  }
+  .scene .safe::after {
+    content: "área segura"; position: absolute; top: 6px; left: 8px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: .5px; color: rgba(255,255,255,.7);
+  }
+  .caption { font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; }
+  .caption code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+
+  /* ---- code block ---- */
+  .code {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    overflow-x: auto; box-shadow: var(--shadow);
+  }
+  .code-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+  }
+  .code-head .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+  pre { margin: 0; padding: 18px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+  .tk { color: var(--ink-faint); }             /* punctuation */
+  .tp { color: var(--secondary); font-weight: 600; }  /* property */
+  .ts { color: var(--ok); }                     /* string */
+  .tn { color: var(--accent); font-weight: 600; }     /* number/bool */
+  .tc { color: var(--ink-faint); font-style: italic; } /* comment */
+
+  /* ---- steps ---- */
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+  ol.steps li::before {
+    content: counter(s); grid-row: span 1;
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; font-family: var(--mono);
+  }
+  ol.steps h3 { margin: 4px 0 2px; }
+  ol.steps p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+    border-radius: 14px; padding: 16px 18px; margin-top: 20px;
+  }
+  .callout .i { flex: none; font-size: 16px; }
+  .callout p { margin: 0; font-size: 14px; }
+  .callout b { color: var(--ink); }
+
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pill { font-family: var(--mono); font-size: 11.5px; padding: 4px 10px; border-radius: 20px; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--border); }
+  .pill.good { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--border)); }
+  .pill.bad { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(--ink-faint); font-size: 13px; }
+  footer .mono { font-family: var(--mono); }
+
+  a { color: var(--secondary); }
+  :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="glyph">D</div>
+    <div>
+      <div class="bar-title">Totem de Pagamento</div>
+      <div class="bar-sub">Guia de configuração White‑Label</div>
+    </div>
+    <button class="theme-btn" id="theme" aria-label="Alternar tema">◐ Tema</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Deathcare One · Onboarding do cliente</p>
+    <h1>Deixe o totem com a cara da sua empresa.</h1>
+    <p class="lead">Este guia lista exatamente o que você precisa nos enviar — cores, imagens e dados da empresa — para que o totem de pagamento seja instalado já personalizado. Leva cinco minutos para reunir tudo.</p>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><div><h2>O que você vai enviar</h2><p class="sec-note">Reúna estes itens antes de começar. Nada é obrigatório além do CNPJ — o que faltar usa um padrão elegante automaticamente.</p></div></div>
+    <div class="card">
+      <ul class="check">
+        <li><span class="tick">✓</span><div><b>CNPJ da empresa</b> <span class="muted">— usado na ativação para identificar sua filial. Único item obrigatório.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Duas cores da marca</b> <span class="muted">— primária e secundária (mais um tom de destaque opcional).</span></div></li>
+        <li><span class="tick">✓</span><div><b>Logo</b> <span class="muted">— preferencialmente em versão que funcione sobre fundo claro.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Duas imagens de fundo</b> <span class="muted">— uma para a tela inicial, outra para as telas internas. Opcionais: sem elas, geramos um fundo com a sua cor.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><div><h2>Cores</h2><p class="sec-note">O totem monta toda a interface a partir de duas cores. Envie os códigos em hexadecimal (ex.: <code style="font-family:var(--mono)">#12277D</code>).</p></div></div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#12277d"></div><div class="meta"><div class="role">Primária</div><div class="hex">#12277D</div><div class="key">theme.primary</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#2b52c4"></div><div class="meta"><div class="role">Secundária</div><div class="hex">#2B52C4</div><div class="key">theme.secondary</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#f0a23a"></div><div class="meta"><div class="role">Destaque <span style="opacity:.7">(opcional)</span></div><div class="hex">#F0A23A</div><div class="key">theme.accent</div></div></div>
+    </div>
+    <div class="callout">
+      <span class="i">🎨</span>
+      <p><b>Contraste conta.</b> A cor primária aparece em botões e títulos sobre fundo claro — evite tons muito claros (amarelo, bege) como primária. Se a sua marca for clara, mande a versão mais escura para a primária.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><div><h2>Imagens de fundo</h2><p class="sec-note">O totem roda em monitores <b>em pé (retrato)</b> ou <b>deitados (paisagem)</b>, de tamanhos variados. A imagem <b>nunca é girada</b> — ela é escalada e recortada para preencher a tela. Por isso, o que importa é a resolução e o que fica no centro.</p></div></div>
+
+    <div class="demo">
+      <div>
+        <div class="toggle" role="group" aria-label="Orientação">
+          <button id="btn-v" aria-pressed="true">Em pé</button>
+          <button id="btn-h" aria-pressed="false">Deitado</button>
+        </div>
+        <div class="stage">
+          <div class="frame" id="frame" style="width:150px;height:250px">
+            <div class="scene"><div class="safe"></div><div class="subject"></div></div>
+          </div>
+        </div>
+        <p class="caption">A mesma imagem em duas telas. Repare: o círculo (conteúdo importante) fica sempre visível porque está na <b>área segura</b> central. As bordas são recortadas conforme a orientação.</p>
+      </div>
+
+      <div>
+        <div class="spec card">
+          <div class="row"><div class="k">Tamanho mínimo</div><div class="v"><b>1920 × 1920 px</b> — para preencher sem borrar em qualquer orientação. Ideal: 2160 × 2160 px.</div></div>
+          <div class="row"><div class="k">Área segura</div><div class="v">Mantenha logo, pessoas e texto nos <b>~66% centrais</b>. As bordas podem sumir no recorte.</div></div>
+          <div class="row"><div class="k">Formato</div><div class="v">JPG ou PNG. PNG se precisar de transparência.</div></div>
+          <div class="row"><div class="k">Peso</div><div class="v">Até ~2 MB por imagem (o totem baixa e guarda localmente).</div></div>
+          <div class="row"><div class="k">Quantas</div><div class="v"><b>Home</b> (tela “toque para iniciar”) + <b>Telas internas</b> (login, faturas, pagamento…).</div></div>
+        </div>
+        <div class="callout">
+          <span class="i">📶</span>
+          <p><b>Funciona offline.</b> As imagens ficam salvas no equipamento após o primeiro download. Se a internet cair, elas continuam aparecendo — não somem.</p>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;color:var(--ink-soft)">Não tem imagem? Sem problema. O totem gera um fundo com a sua cor primária e um padrão geométrico sutil — continua com a sua identidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><div><h2>Como chega até nós: <code style="font-family:var(--mono);font-size:.7em">layout-config.json</code></h2><p class="sec-note">Você não precisa editar este arquivo — nós montamos a partir do que você enviar. Ele está aqui só para você saber o que cada item vira. As imagens ficam na nuvem; o arquivo guarda apenas o link.</p></div></div>
+    <div class="code">
+      <div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px">layout-config.json</span></div>
+<pre><span class="tk">{</span>
+  <span class="tp">"company"</span><span class="tk">:</span> <span class="tk">{</span> <span class="tp">"cnpj"</span><span class="tk">:</span> <span class="ts">"12.345.678/0001-90"</span><span class="tk">,</span> <span class="tp">"name"</span><span class="tk">:</span> <span class="ts">"Sua Empresa"</span><span class="tk">,</span> <span class="tp">"code"</span><span class="tk">:</span> <span class="ts">"132"</span> <span class="tk">},</span>
+  <span class="tp">"theme"</span><span class="tk">:</span>   <span class="tk">{</span> <span class="tp">"primary"</span><span class="tk">:</span> <span class="ts">"#12277D"</span><span class="tk">,</span> <span class="tp">"secondary"</span><span class="tk">:</span> <span class="ts">"#2B52C4"</span><span class="tk">,</span> <span class="tp">"accent"</span><span class="tk">:</span> <span class="ts">"#F0A23A"</span> <span class="tk">},</span>
+  <span class="tp">"logo"</span><span class="tk">:</span> <span class="ts">"https://…/sua-logo.png"</span><span class="tk">,</span>
+  <span class="tp">"backgrounds"</span><span class="tk">:</span> <span class="tk">{</span>
+    <span class="tp">"home"</span><span class="tk">:</span>    <span class="ts">"https://…/fundo-home.jpg"</span><span class="tk">,</span>   <span class="tc">// tela inicial</span>
+    <span class="tp">"screens"</span><span class="tk">:</span> <span class="ts">"https://…/fundo-telas.jpg"</span>    <span class="tc">// demais telas</span>
+  <span class="tk">},</span>
+  <span class="tp">"layout"</span><span class="tk">:</span> <span class="tk">{</span> <span class="tp">"orientation"</span><span class="tk">:</span> <span class="ts">"auto"</span> <span class="tk">},</span>          <span class="tc">// auto | vertical | horizontal</span>
+  <span class="tp">"features"</span><span class="tk">:</span> <span class="tk">{</span> <span class="tp">"pix"</span><span class="tk">:</span> <span class="tn">true</span><span class="tk">,</span> <span class="tp">"print"</span><span class="tk">:</span> <span class="tn">true</span><span class="tk">,</span> <span class="tp">"extrato"</span><span class="tk">:</span> <span class="tn">true</span><span class="tk">,</span> <span class="tp">"cadastro"</span><span class="tk">:</span> <span class="tn">true</span> <span class="tk">},</span>
+  <span class="tp">"methods"</span><span class="tk">:</span>  <span class="tk">{</span> <span class="tp">"credit"</span><span class="tk">:</span> <span class="tn">true</span><span class="tk">,</span> <span class="tp">"debit"</span><span class="tk">:</span> <span class="tn">true</span><span class="tk">,</span> <span class="tp">"pix"</span><span class="tk">:</span> <span class="tn">true</span> <span class="tk">},</span>
+  <span class="tp">"inactivitySeconds"</span><span class="tk">:</span> <span class="tn">120</span>                    <span class="tc">// volta à tela inicial após inatividade</span>
+<span class="tk">}</span></pre>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h3>Recursos <span style="font-family:var(--mono);font-size:12px;color:var(--ink-faint)">features</span></h3><p style="margin:0;color:var(--ink-soft);font-size:14px">Liga/desliga o que aparece no menu: Pix, impressão de comprovante, extrato e consulta de cadastro.</p></div>
+      <div class="card"><h3>Pagamento <span style="font-family:var(--mono);font-size:12px;color:var(--ink-faint)">methods</span></h3><p style="margin:0;color:var(--ink-soft);font-size:14px">Formas aceitas: crédito, débito e Pix. Só aparecem as que você habilitar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><div><h2>Ativação por CNPJ</h2><p class="sec-note">Na primeira vez que o totem liga, ele pede a identificação da empresa. Feito uma única vez, na instalação.</p></div></div>
+    <ol class="steps">
+      <li><div><h3>Digite o CNPJ</h3><p>No teclado da tela, informe o CNPJ da empresa/filial.</p></div></li>
+      <li><div><h3>Confirme os dados</h3><p>O totem mostra o nome da empresa encontrada. Confira e confirme.</p></div></li>
+      <li><div><h3>Carregamento</h3><p>Ele baixa as configurações (cores, imagens, logo) e guarda a identificação com segurança no equipamento.</p></div></li>
+      <li><div><h3>Pronto</h3><p>A tela inicial aparece com a sua marca. O CNPJ passa a ser usado em todas as operações.</p></div></li>
+    </ol>
+    <div class="callout"><span class="i">🔒</span><p><b>Seguro por padrão.</b> A identificação da empresa é gravada de forma criptografada no equipamento (não editável manualmente). Nenhum dado sensível fica exposto em arquivos.</p></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><div><h2>Resumo rápido</h2></div></div>
+    <div class="grid two">
+      <div class="card">
+        <h3 style="color:var(--ok)">Faça</h3>
+        <div class="pillrow">
+          <span class="pill good">imagem ≥ 1920×1920</span>
+          <span class="pill good">conteúdo no centro</span>
+          <span class="pill good">primária escura o suficiente</span>
+          <span class="pill good">logo em alta resolução</span>
+          <span class="pill good">JPG / PNG</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--danger)">Evite</h3>
+        <div class="pillrow">
+          <span class="pill bad">texto colado na borda</span>
+          <span class="pill bad">imagem pequena / borrada</span>
+          <span class="pill bad">primária muito clara</span>
+          <span class="pill bad">girar a imagem manualmente</span>
+          <span class="pill bad">arquivos acima de ~2&nbsp;MB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono">DEATHCARE ONE · TOTEM DE PAGAMENTO</div>
+    <p style="margin:8px 0 0">Dúvidas na configuração? Fale com o time de implantação da Duofy. Este guia cobre a fase de personalização visual; a integração de pagamento e impressão é configurada pela equipe técnica.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    // theme toggle: stamps data-theme, overriding the media query in both directions
+    var root = document.documentElement;
+    var btn = document.getElementById('theme');
+    btn.addEventListener('click', function () {
+      var isDark = getComputedStyle(root).getPropertyValue('--ground').trim() === '#090d1a'
+        || root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // orientation demo — frame changes shape, scene (the "image") never rotates
+    var frame = document.getElementById('frame');
+    var bv = document.getElementById('btn-v');
+    var bh = document.getElementById('btn-h');
+    function setV() { frame.style.width = '150px'; frame.style.height = '250px'; bv.setAttribute('aria-pressed', 'true'); bh.setAttribute('aria-pressed', 'false'); }
+    function setH() { frame.style.width = '270px'; frame.style.height = '160px'; bh.setAttribute('aria-pressed', 'true'); bv.setAttribute('aria-pressed', 'false'); }
+    bv.addEventListener('click', setV);
+    bh.addEventListener('click', setH);
+  })();
+</script>
+
+</html>
