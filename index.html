@@ -227,6 +227,18 @@
   .pill.good { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--border)); }
   .pill.bad { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
 
+  /* ---- download ---- */
+  .dl-card { display: flex; flex-direction: column; gap: 12px; }
+  .dl-os { display: flex; align-items: center; gap: 10px; }
+  .dl-os .os-i { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-2); font-size: 18px; flex: none; }
+  .dl-os .os-name { font-weight: 700; font-size: 15px; }
+  .dl-os .os-sub { font-size: 12.5px; color: var(--ink-faint); }
+  .dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 650; font-size: 14px; padding: 11px 16px; border-radius: 10px; background: var(--primary); color: #fff; border: 1px solid transparent; transition: background .15s; }
+  .dl-btn:hover { background: var(--secondary); }
+  .dl-btn.ghost { background: transparent; color: var(--secondary); border-color: var(--border-strong); }
+  .dl-btn.ghost:hover { background: var(--surface-2); }
+  .dl-hint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
   footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(--ink-faint); font-size: 13px; }
   footer .mono { font-family: var(--mono); }
 
@@ -250,7 +262,7 @@
   <div class="hero">
     <p class="eyebrow">Deathcare One · Onboarding do cliente</p>
     <h1>Deixe o totem com a cara da sua empresa.</h1>
-    <p class="lead">Este guia lista exatamente o que você precisa nos enviar — cores, imagens e dados da empresa — para que o totem de pagamento seja instalado já personalizado. Leva cinco minutos para reunir tudo.</p>
+    <p class="lead">Este guia mostra o que você precisa nos enviar — cores, imagens e dados da empresa — e como <b>baixar, instalar e ativar</b> o totem de pagamento você mesmo, do zero até a tela inicial com a sua marca. Leva poucos minutos.</p>
   </div>
 
   <section>
@@ -340,7 +352,49 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-no">05</span><div><h2>Ativação por CNPJ</h2><p class="sec-note">Na primeira vez que o totem liga, ele pede a identificação da empresa. Feito uma única vez, na instalação.</p></div></div>
+    <div class="sec-head"><span class="sec-no">05</span><div><h2>Baixar o totem</h2><p class="sec-note">Baixe o instalador direto no equipamento que vai virar o totem. Escolha conforme o sistema operacional da máquina — a maioria dos totens usa <b>Windows</b>.</p></div></div>
+    <div class="grid two">
+      <div class="card dl-card">
+        <div class="dl-os"><span class="os-i">🪟</span><div><div class="os-name">Windows</div><div class="os-sub">Windows 10 ou 11 · 64 bits</div></div></div>
+        <a class="dl-btn" href="https://apps-virtus.sfo3.digitaloceanspaces.com/totem-pagamento/prd/Totem-Pagamento-Setup.exe">⬇&nbsp; Baixar instalador (.exe)</a>
+        <p class="dl-hint">Instalador único, instala para todos os usuários da máquina. Recomendado para a maioria dos totens.</p>
+      </div>
+      <div class="card dl-card">
+        <div class="dl-os"><span class="os-i">🐧</span><div><div class="os-name">Linux</div><div class="os-sub">Ubuntu / Debian · 64 bits</div></div></div>
+        <a class="dl-btn" href="https://apps-virtus.sfo3.digitaloceanspaces.com/totem-pagamento/prd/Totem-Pagamento.deb">⬇&nbsp; Baixar pacote (.deb)</a>
+        <a class="dl-btn ghost" href="https://apps-virtus.sfo3.digitaloceanspaces.com/totem-pagamento/prd/Totem-Pagamento.AppImage">Alternativa: AppImage</a>
+        <p class="dl-hint">Para <b>atualização automática</b> no Linux, use a versão AppImage.</p>
+      </div>
+    </div>
+    <div class="callout"><span class="i">🔄</span><p><b>Atualiza sozinho.</b> Depois de instalado, o totem verifica novas versões automaticamente e se atualiza em segundo plano — você baixa o instalador uma única vez. (No Linux, a atualização automática vale para a versão AppImage.)</p></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><div><h2>Instalar</h2><p class="sec-note">A instalação é rápida e não pede configuração técnica. Você vai precisar de permissão de administrador na máquina.</p></div></div>
+    <div class="grid two">
+      <div class="card">
+        <div class="dl-os" style="margin-bottom:16px"><span class="os-i">🪟</span><div class="os-name">Windows</div></div>
+        <ol class="steps">
+          <li><div><h3>Execute o instalador</h3><p>Dê um duplo-clique no arquivo <code style="font-family:var(--mono)">.exe</code> que você baixou.</p></div></li>
+          <li><div><h3>Libere a execução</h3><p>Se aparecer o aviso azul do Windows (SmartScreen), clique em <b>“Mais informações”</b> → <b>“Executar assim mesmo”</b> e confirme a permissão de administrador.</p></div></li>
+          <li><div><h3>Aguarde</h3><p>A instalação termina em poucos segundos, sem perguntas.</p></div></li>
+          <li><div><h3>O totem abre em tela cheia</h3><p>Pronto para a ativação (próximo passo).</p></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="dl-os" style="margin-bottom:16px"><span class="os-i">🐧</span><div class="os-name">Linux</div></div>
+        <ol class="steps">
+          <li><div><h3>Instale o pacote</h3><p>Duplo-clique no <code style="font-family:var(--mono)">.deb</code> (abre a Central de Aplicativos) ou, no terminal:<br><code style="font-family:var(--mono)">sudo dpkg -i Totem-Pagamento.deb</code></p></div></li>
+          <li><div><h3>Ou use o AppImage</h3><p>Dê permissão de execução e abra:<br><code style="font-family:var(--mono)">chmod +x Totem-Pagamento.AppImage</code> e dê duplo-clique. (Esta versão se atualiza sozinha.)</p></div></li>
+          <li><div><h3>Abra o totem</h3><p>Pelo menu de aplicativos. Ele abre em tela cheia, pronto para a ativação.</p></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout"><span class="i">🛡️</span><p><b>Aviso de segurança é esperado.</b> O aplicativo não usa assinatura digital paga, então Windows/Linux podem exibir um alerta na primeira execução. É seguro prosseguir (“Executar assim mesmo”). Sempre baixe apenas pelo link oficial acima.</p></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><div><h2>Ativação por CNPJ <span style="font-family:var(--mono);font-size:.6em;color:var(--ink-faint);font-weight:600">(primeiro passo)</span></h2><p class="sec-note">Logo após instalar, na primeira vez que o totem liga ele pede a identificação da empresa. Feito uma única vez, na instalação.</p></div></div>
     <ol class="steps">
       <li><div><h3>Digite o CNPJ</h3><p>No teclado da tela, informe o CNPJ da empresa/filial.</p></div></li>
       <li><div><h3>Confirme os dados</h3><p>O totem mostra o nome da empresa encontrada. Confira e confirme.</p></div></li>
@@ -351,7 +405,7 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-no">06</span><div><h2>Resumo rápido</h2></div></div>
+    <div class="sec-head"><span class="sec-no">08</span><div><h2>Resumo rápido</h2></div></div>
     <div class="grid two">
       <div class="card">
         <h3 style="color:var(--ok)">Faça</h3>
