@@ -221,6 +221,11 @@
   .callout .i { flex: none; font-size: 16px; }
   .callout p { margin: 0; font-size: 14px; }
   .callout b { color: var(--ink); }
+  /* warning variant — tints from theme vars so it stays readable in light & dark */
+  .callout.warn {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
 
   .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .pill { font-family: var(--mono); font-size: 11.5px; padding: 4px 10px; border-radius: 20px; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--border); }
@@ -368,7 +373,7 @@
       </div>
     </div>
 
-    <div class="callout" style="border-color:#e0a100;background:#fff8e6;margin-top:28px"><span class="i">⚠️</span><p><b>Homologação (versão de testes).</b> As opções abaixo são para a <b>equipe validar</b> antes de liberar. Podem conter instabilidades e conectam no <b>ambiente de homologação</b> — não é o ambiente real de pagamento. <b>Não use em produção.</b></p></div>
+    <div class="callout warn" style="margin-top:28px"><span class="i">⚠️</span><p><b>Homologação (versão de testes).</b> As opções abaixo são para a <b>equipe validar</b> antes de liberar. Podem conter instabilidades e conectam no <b>ambiente de homologação</b> — não é o ambiente real de pagamento. <b>Não use em produção.</b></p></div>
     <h3 style="margin:4px 0 12px;font-size:15px;color:var(--ink)">Homologação <span style="font-weight:500;color:var(--ink-faint);font-size:13px">— apenas para testes</span></h3>
     <div class="grid two">
       <div class="card dl-card">
